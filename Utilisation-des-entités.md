@@ -22,8 +22,157 @@ Le constructeur de la classe peut ressembler à :
 	}`
 N'oubliez pas d'initialiser la collection des colonnes avant de pouvoir définir le schéma de l'entité.
 
+La définition du schéma peut ressembler à :
 
-Utiliser les Repository 
+`
+	protected function setScheme(){
+		$column = new Column();
+		$column->name("id")
+			->alias($this->name . "_" . $column->name())
+			->type("int")
+			->primary(true)
+			->auto(true);
+		$this->hydrate($column);
+
+		$column = new Column();
+		$column->name("content")
+		->alias($this->name . "_" . $column->name())
+		->type("longtext")
+		->jsonObject("SiteContent");
+		$this->hydrate($column);
+		
+	}
+`
+Une entité qui définit une colonne de type jsonObject() (ie. content dans l'exemple) doit implémenter la classe EntityContent.class.php pour pouvoir profiter de données stockées au format JSON.
+
+Exemple de classe "content" (SiteContent.class.php) :
+
+`
+<?php
+/**
+* @name SiteContent.class.php Service de récupération des données JSON de l'entité "site"
+* @author IDea Factory (dev-team@ideafactory.fr) - Jan. 2018
+* @package App\Entities\Site
+* @version 0.1.0
+**/
+namespace App\Entities\Site;
+
+use \wp\Database\Entities\JSONContent\JSONContent as JSON;
+
+class SiteContent extends JSON {
+	
+	public function __construct(string $content){
+		$this->content($content);
+	}
+	
+	/**
+	 * Retourne le label associé à l'e-mail
+	 * @return string
+	 */
+	public function getMailLabel(){
+		return $this->mailLabel;
+	}
+	
+	/**
+	 * Retourne la légende associé à l'e-mail
+	 * @return string
+	 */
+	public function getMailLegend(){
+		return $this->mailLegende;
+	}
+}
+`
+Un contenu JSON d'une table ressemble à :
+
+`
+{
+    "title": [
+        {
+            "language": "fr-FR",
+            "content": "Stratégie Digitale et Mobile"
+        }
+    ],
+    "slogan": [
+        {
+            "language": "fr-FR",
+            "content": "<em>Partenaire</em> de votre <em>stratégie digitale</em>"
+        }
+    ],
+    "accroche": [
+        {
+            "language": "fr-FR",
+            "content": "Et si Internet vous aidait à trouver des <em>Prospects</em>, en faire des <em>Clients</em> et développer votre <em>business</em>"
+        }
+    ],
+    "description": [
+        {
+            "language": "fr-FR",
+            "content": "Business Strategy Partners vous accompagne dans la transformation digitale de votre entreprise et fait de vos outils numériques une force commerciale."
+        }
+    ],
+    "keywords": [
+        {
+            "language": "fr-FR",
+            "content": ["stratégie commerciale","économie numérique","outils numériques","transformation digitale","accompagnement, audit et consulting"]
+        }
+    ],
+   "telephone": {
+        "label": [
+            {
+                "language": "fr-FR",
+                "content": "Tél."
+            }
+        ],
+        "value": [
+           {
+                "language": "fr-FR",
+                "content": "(+33)6 13 06 87 34"
+            }
+        ]
+    },
+    "logo": "logo.png",
+    "badge": "identite.png",
+    "icons": [
+        {
+            "platform": "std",
+            "content": "favicon.ico"
+        },
+        {
+            "platform": "apple",
+            "content": "apple_touch_icon"
+        }
+    ],
+   "mail": {
+        "label": [
+            {
+                "language": "fr-FR",
+                "content": "Mail"
+            }
+        ],
+        "legende": [
+            {
+                "language": "fr-FR",
+                "content": "Contact"
+            }
+        ],
+        "value": [
+           {
+                "language": "fr-FR",
+                "content": "contact@business-strategy-partners.com"
+            }
+        ],
+        "subject": [
+           {
+                "language": "fr-FR",
+                "content": "BSP - Demande de contact"
+            }
+        ]
+    },
+    "open": true
+}
+`
+
+# Utiliser les Repository 
 
 Dans un contrôleur, importez les packages nécessaires pour gérer les entités :
 

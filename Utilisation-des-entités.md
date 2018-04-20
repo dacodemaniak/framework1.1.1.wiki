@@ -9,7 +9,8 @@ App/Entities/Site/SiteEntity.class.php
 
 Le constructeur de la classe peut ressembler à :
 
-`	public function __construct(){
+`	
+public function __construct(){
 		$classPath = explode("\\", __CLASS__);
 		$className = array_pop($classPath);
 		
@@ -19,7 +20,8 @@ Le constructeur de la classe peut ressembler à :
 		$this->columns = new Columns();
 		
 		$this->setScheme();
-	}`
+	}
+`
 N'oubliez pas d'initialiser la collection des colonnes avant de pouvoir définir le schéma de l'entité.
 
 La définition du schéma peut ressembler à :
@@ -176,8 +178,10 @@ Un contenu JSON d'une table ressemble à :
 
 Dans un contrôleur, importez les packages nécessaires pour gérer les entités :
 
-`use \wp\Database\Entities\Repository;
-use \App\Entities\Some\Entity as Entity;`
+`
+use \wp\Database\Entities\Repository;
+use \App\Entities\Some\Entity as Entity;
+`
 
 Puis, dans une des méthodes de votre contrôleur :
 

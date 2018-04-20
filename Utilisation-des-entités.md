@@ -10,7 +10,7 @@ App/Entities/Site/SiteEntity.class.php
 Le constructeur de la classe peut ressembler à :
 
 `	
-public function __construct(){
+    public function __construct(){
 		$classPath = explode("\\", __CLASS__);
 		$className = array_pop($classPath);
 		

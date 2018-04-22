@@ -9,7 +9,7 @@ App/Entities/Site/SiteEntity.class.php
 
 Le constructeur de la classe peut ressembler à :
 
-`	
+`
     public function __construct(){
 		$classPath = explode("\\", __CLASS__);
 		$className = array_pop($classPath);
@@ -22,6 +22,7 @@ Le constructeur de la classe peut ressembler à :
 		$this->setScheme();
 	}
 `
+
 N'oubliez pas d'initialiser la collection des colonnes avant de pouvoir définir le schéma de l'entité.
 
 La définition du schéma peut ressembler à :
@@ -45,6 +46,7 @@ La définition du schéma peut ressembler à :
 		
 	}
 `
+
 Une entité qui définit une colonne de type jsonObject() (ie. content dans l'exemple) doit implémenter la classe EntityContent.class.php pour pouvoir profiter de données stockées au format JSON.
 
 Exemple de classe "content" (SiteContent.class.php) :
